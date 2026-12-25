@@ -1,5 +1,5 @@
 /* Offline-first Service Worker for مِحْبَرَة (mamluk-glyphs-studio) */
-const CACHE_NAME = 'mihbara-offline-v2';
+const CACHE_NAME = 'mihbara-offline-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,24 @@ const CORE_ASSETS = [
   './references/letters/09_thal.svg',
   './references/letters/10_raa.svg',
   './references/letters/11_zay.svg',
+  './references/letters/12_seen.svg',
+  './references/letters/13_sheen.svg',
+  './references/letters/14_sad.svg',
+  './references/letters/15_dad.svg',
+  './references/letters/16_taa_emph.svg',
+  './references/letters/17_zaa_emph.svg',
+  './references/letters/18_ayn.svg',
+  './references/letters/19_ghayn.svg',
+  './references/letters/20_faa.svg',
+  './references/letters/21_qaf.svg',
+  './references/letters/22_kaf.svg',
+  './references/letters/23_lam.svg',
+  './references/letters/24_meem.svg',
+  './references/letters/25_noon.svg',
+  './references/letters/26_haa_final.svg',
+  './references/letters/27_waw.svg',
+  './references/letters/28_yaa.svg',
+  './references/atabeg_full_28_alphabet_sheet.png',
   './references/atabeg_alif_to_zay_sheet.png',
   './references/inscriptions/red_combined_lahu_to_tijara_refined.svg',
   './references/inscriptions/red_panel_03b_lahu_fiha_bilghudu_wal_asal_refined.svg',
@@ -29,7 +47,7 @@ self.addEventListener('install', (event) => {
       .then((cache) =>
         Promise.allSettled(
           CORE_ASSETS.map((url) =>
-            cache.add(new Request(url, { cache: 'reload' })).catch(() => {}),
+            cache.add(new Request(url, { cache: 'reload' })).catch(() => { }),
           ),
         ),
       )
@@ -65,7 +83,7 @@ self.addEventListener('fetch', (event) => {
               caches.open(CACHE_NAME).then((c) => c.put(req, copy));
             }
           })
-          .catch(() => {});
+          .catch(() => { });
         return cached;
       }
 
