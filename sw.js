@@ -1,6 +1,8 @@
 /* Offline-first Service Worker for مِحْبَرَة (mamluk-glyphs-studio) */
-const CACHE_NAME = 'mihbara-offline-v5';
+const CACHE_NAME = 'mihbara-offline-v6-1798207858586';
 const CORE_ASSETS = [
+  './assets/index-DChGA4JN.css',
+  './assets/index-Di7jAp3E.js',
   './',
   './index.html',
   './manifest.webmanifest',
