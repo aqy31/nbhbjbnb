@@ -6,6 +6,7 @@ const opentypeEsmPath = decodeURIComponent(
 );
 
 export default defineConfig({
+  base: './',
   plugins: [react()],
   resolve: {
     alias: {

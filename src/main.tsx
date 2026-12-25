@@ -4,6 +4,13 @@ import App from './App';
 import { ProjectStoreProvider } from './state/projectStore';
 import './styles/studio.css';
 
+// Register offline-first Service Worker for full iPad offline usage
+if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
 // Prevent iPad Safari double-tap zoom and unwanted browser pinch-gesture zoom
 let lastTouchEnd = 0;
 document.addEventListener(
